@@ -516,6 +516,54 @@ addEventListener('pointerdown', e => {
   }
 });
 
+/* ---------- little sound effects (synthesized, no files) ---------- */
+let _ac;
+function AC() {
+  try {
+    _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (_ac.state === 'suspended') _ac.resume();
+    return _ac;
+  } catch (e) { return null; }
+}
+function noise(ac, dur) {
+  const len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(); s.buffer = b; return s;
+}
+function sndEnvelope() {
+  const ac = AC(); if (!ac) return;
+  const t = ac.currentTime;
+  // paper rustle as the flap lifts
+  const n = noise(ac, .6), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'bandpass'; f.Q.value = .7;
+  f.frequency.setValueAtTime(1800, t); f.frequency.linearRampToValueAtTime(4200, t + .55);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.11, t + .05);
+  g.gain.linearRampToValueAtTime(.04, t + .2); g.gain.linearRampToValueAtTime(.09, t + .32);
+  g.gain.exponentialRampToValueAtTime(.001, t + .6);
+  n.connect(f).connect(g).connect(ac.destination); n.start(t); n.stop(t + .62);
+  // soft rising chime as the letter slides out
+  [1046.5, 1318.5, 1568, 2093].forEach((hz, i) => {
+    const at = t + .62 + i * .12;
+    [[hz, 'sine', .055], [hz * 2, 'triangle', .012]].forEach(([fr, type, v]) => {
+      const o = ac.createOscillator(), gg = ac.createGain();
+      o.type = type; o.frequency.value = fr;
+      gg.gain.setValueAtTime(0, at); gg.gain.linearRampToValueAtTime(v, at + .01);
+      gg.gain.exponentialRampToValueAtTime(.0001, at + 1.4);
+      o.connect(gg).connect(ac.destination); o.start(at); o.stop(at + 1.45);
+    });
+  });
+}
+function sndFlip(vol = .07) {
+  const ac = AC(); if (!ac) return;
+  const t = ac.currentTime;
+  const n = noise(ac, .26), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'bandpass'; f.Q.value = 1.1;
+  f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(2600, t + .22);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .06);
+  g.gain.exponentialRampToValueAtTime(.001, t + .26);
+  n.connect(f).connect(g).connect(ac.destination); n.start(t); n.stop(t + .27);
+}
+
 /* ---------- envelope → letter → site ---------- */
 const env = document.getElementById('envelope');
 const intro = document.getElementById('intro');
@@ -525,6 +573,7 @@ let opened = false;
 function openEnvelope() {
   if (opened) return;
   opened = true;
+  sndEnvelope();
   env.classList.add('open');
   document.querySelector('.intro-hint').style.opacity = 0;
   setTimeout(() => { letter.classList.add('show'); letter.setAttribute('aria-hidden', 'false'); }, 1700);
@@ -563,14 +612,14 @@ REASONS.forEach((r, i) => {
       <div class="face front"><div class="num">${i + 1}</div><div class="lbl">reason</div><div class="tap">tap me ♡</div></div>
       <div class="face back"><p>${r}</p><div class="mini">♥♥♥</div></div>
     </div>`;
-  c.addEventListener('click', () => c.classList.toggle('flipped'));
+  c.addEventListener('click', () => { c.classList.toggle('flipped'); sndFlip(); });
   grid.appendChild(c);
 });
 const flipAll = document.getElementById('flipAll');
 flipAll.addEventListener('click', () => {
   const cards = [...grid.children];
   const anyClosed = cards.some(c => !c.classList.contains('flipped'));
-  cards.forEach((c, i) => setTimeout(() => c.classList.toggle('flipped', anyClosed), i * 110));
+  cards.forEach((c, i) => setTimeout(() => { c.classList.toggle('flipped', anyClosed); sndFlip(.035); }, i * 110));
   flipAll.textContent = anyClosed ? 'flip them back ♡' : 'flip them all ♡';
 });
 
