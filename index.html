@@ -351,7 +351,7 @@
     <div class="env-letter">for you ♡</div>
     <div class="env-front"><span>for my Curry ♡</span></div>
     <div class="env-flap"></div>
-    <div class="seal">♥</div>
+    <div class="seal">♥︎</div>
   </div>
   <div class="intro-hint">tap to open ♡</div>
 </div>
@@ -384,8 +384,8 @@
     </svg>
     <div class="eyebrow">one year of us</div>
     <h1>Happy Anniversary,<br>Maanya</h1>
-    <div class="nick">my Curry, my mi amorcita ♡</div>
-    <div class="dates"><span>Nov 4, 2025</span><i>♥ ♥ ♥</i><span>Nov 4, 2026</span></div>
+    <div class="nick">my Curry, mi amorcita ♡</div>
+    <div class="dates"><span>Nov 4, 2025</span><i>♥︎ ♥︎ ♥︎</i><span>Nov 4, 2026</span></div>
     <div class="counter"><b id="days">365</b><span>days of us, and counting</span></div>
     <a class="scroll-cue" href="#reasons">scroll down ♡</a>
   </section>
@@ -394,7 +394,7 @@
     <div class="sec-head fade-up">
       <h2>Reasons I love you</h2>
       <p>tap each one ♡</p>
-      <div class="divider">♥ ♥ ♥ ♥ ♥</div>
+      <div class="divider">♥︎ ♥︎ ♥︎ ♥︎ ♥︎</div>
     </div>
     <div class="reasons" id="reasonGrid"></div>
     <div class="reveal-all"><button class="btn ghost" id="flipAll">flip them all ♡</button></div>
@@ -404,12 +404,12 @@
     <div class="sec-head fade-up">
       <h2>Us, on the digi</h2>
       <p>press the silver button on top ♡</p>
-      <div class="divider">♥ ♥ ♥ ♥ ♥</div>
+      <div class="divider">♥︎ ♥︎ ♥︎ ♥︎ ♥︎</div>
     </div>
     <div class="digi-stage">
       <div class="digi" id="digi">
         <div class="digi-top"><span class="power"></span><button class="shutter" id="shutter" aria-label="Take a picture"></button></div>
-        <div class="strap" aria-hidden="true"><span>♥</span></div>
+        <div class="strap" aria-hidden="true"><span>♥︎</span></div>
         <div class="digi-body">
           <div>
             <div class="lcd-bezel">
@@ -509,7 +509,7 @@ if (!reduce) {
   for (let i = 0; i < count; i++) {
     const h = document.createElement('span');
     h.className = 'fh';
-    h.textContent = '♥';
+    h.textContent = '♥︎';
     const size = 6 + Math.random() * 9;
     h.style.left = Math.random() * 100 + 'vw';
     h.style.fontSize = size + 'px';
@@ -527,7 +527,7 @@ addEventListener('pointerdown', e => {
   for (let i = 0; i < 7; i++) {
     const p = document.createElement('span');
     p.className = 'pop';
-    p.textContent = '♥';
+    p.textContent = '♥︎';
     const a = (Math.PI * 2 * i) / 7 + Math.random() * .4;
     const d = 26 + Math.random() * 26;
     p.style.left = e.clientX + 'px';
@@ -680,7 +680,7 @@ REASONS.forEach((r, i) => {
   c.innerHTML = `
     <div class="card-inner">
       <div class="face front"><div class="num">${i + 1}</div><div class="lbl">reason</div><div class="tap">tap me ♡</div></div>
-      <div class="face back"><p>${r}</p><div class="mini">♥♥♥</div></div>
+      <div class="face back"><p>${r}</p><div class="mini">♥︎♥︎♥︎</div></div>
     </div>`;
   c.addEventListener('click', () => { c.classList.toggle('flipped'); sndFlip(); });
   grid.appendChild(c);
@@ -696,7 +696,7 @@ flipAll.addEventListener('click', () => {
 /* ---------- digi camera ---------- */
 const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const DEFAULT_STAMP = "1 YEAR ♥";
+  const DEFAULT_STAMP = "1 YEAR ♥︎";
 let cur = 0;
 if (PHOTOS.length) {
   document.getElementById('us').hidden = false;
