@@ -198,7 +198,7 @@
   .digi-body::after{content:"";position:absolute;left:50%;bottom:-1cqw;transform:translateX(-50%);width:52cqw;height:2cqw;border-radius:0 0 1.4cqw 1.4cqw;background:#d9839b;z-index:-1}
   .lcd-bezel{background:#2d2229;border-radius:3cqw;padding:2.2cqw;box-shadow:inset 0 0 0 .5cqw #3d2e37,0 .3cqw 0 rgba(255,255,255,.55)}
   .lcd{position:relative;width:100%;aspect-ratio:4/3;background:#0d0a0c;border-radius:1.3cqw;overflow:hidden;cursor:pointer}
-  .lcd img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .08s}
+  .lcd img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .08s}
   .lcd.snap img{opacity:0}
   .lcd::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
   .hud{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:2cqw 2.4cqw;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:2.5cqw;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.85);pointer-events:none;z-index:2}
@@ -243,7 +243,7 @@
   .flash.go{animation:flash .6s ease-out}
   @keyframes flash{0%{opacity:.96}100%{opacity:0}}
 
-  .prints{--pw:min(250px,60vw);position:relative;z-index:2;width:min(600px,94vw);height:calc(var(--pw)*1.2 + 120px);margin-top:4px}
+  .prints{--pw:min(250px,60vw);position:relative;z-index:2;width:min(600px,94vw);height:calc(var(--pw)*1.28 + 120px);margin-top:4px}
   .print{
     position:absolute;left:50%;top:18px;width:var(--pw);background:#fff;padding:calc(var(--pw)*.05) calc(var(--pw)*.05) 12px;border-radius:4px;cursor:zoom-in;
     box-shadow:0 10px 26px rgba(150,60,90,.25);transform:translate(calc(-50% + var(--x)),0) rotate(var(--r));
@@ -254,7 +254,7 @@
     55%{transform:translate(-50%,4%) rotate(0)}
     100%{transform:translate(calc(-50% + var(--x)),0) rotate(var(--r))}
   }
-  .print .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1216;border-radius:2px}
+  .print .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a1216;border-radius:2px}
   .print img{width:100%;height:100%;object-fit:cover;display:block;animation:develop 2.4s ease .5s both}
   @keyframes develop{from{filter:brightness(1.8) saturate(0) contrast(.55)}to{filter:none}}
   .print .stamp{position:absolute;right:8px;bottom:6px;font-size:13px}
@@ -464,7 +464,17 @@ const REASONS = [
 ];
 
 // photos: { src: "photos/01.jpg", caption: "..." }
-const PHOTOS = [];
+const PHOTOS = [
+  { src: "photos/01.jpg", caption: "" },
+  { src: "photos/02.jpg", caption: "" },
+  { src: "photos/03.jpg", caption: "" },
+  { src: "photos/04.jpg", caption: "" },
+  { src: "photos/05.jpg", caption: "" },
+  { src: "photos/06.jpg", caption: "" },
+  { src: "photos/07.jpg", caption: "" },
+  { src: "photos/08.jpg", caption: "" },
+  { src: "photos/09.jpg", caption: "" }
+];
 
 /* ---------- floating tiny hearts ---------- */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
