@@ -243,7 +243,7 @@
   .flash.go{animation:flash .6s ease-out}
   @keyframes flash{0%{opacity:.96}100%{opacity:0}}
 
-  .prints{--pw:min(250px,60vw);position:relative;z-index:2;width:min(600px,94vw);height:calc(var(--pw)*1.28 + 120px);margin-top:4px}
+  .prints{--pw:min(250px,60vw);position:relative;z-index:2;width:min(600px,94vw);height:calc(var(--pw)*1.28 + 150px);margin-top:4px}
   .print{
     position:absolute;left:50%;top:18px;width:var(--pw);background:#fff;padding:calc(var(--pw)*.05) calc(var(--pw)*.05) 12px;border-radius:4px;cursor:zoom-in;
     box-shadow:0 10px 26px rgba(150,60,90,.25);transform:translate(calc(-50% + var(--x)),0) rotate(var(--r));
@@ -258,7 +258,7 @@
   .print img{width:100%;height:100%;object-fit:cover;display:block;animation:develop 2.4s ease .5s both}
   @keyframes develop{from{filter:brightness(1.8) saturate(0) contrast(.55)}to{filter:none}}
   .print .stamp{position:absolute;right:8px;bottom:6px;font-size:13px}
-  .print figcaption{font-family:'Caveat',cursive;font-size:1.28rem;line-height:1.15;color:var(--rose);text-align:center;margin-top:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .print figcaption{font-family:'Caveat',cursive;font-size:1.28rem;line-height:1.15;color:var(--rose);text-align:center;margin-top:9px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .prints.spread{height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;width:min(1000px,94vw);padding-top:34px}
   .prints.spread .print{position:relative;left:auto;top:auto;width:auto;transform:rotate(calc(var(--r) * .35));animation:none}
   .prints.spread .print img{animation:none}
@@ -465,15 +465,15 @@ const REASONS = [
 
 // photos: { src: "photos/01.jpg", caption: "..." }
 const PHOTOS = [
-  { src: "photos/01.jpg", caption: "" },
-  { src: "photos/02.jpg", caption: "" },
-  { src: "photos/03.jpg", caption: "" },
-  { src: "photos/04.jpg", caption: "" },
-  { src: "photos/05.jpg", caption: "" },
-  { src: "photos/06.jpg", caption: "" },
-  { src: "photos/07.jpg", caption: "" },
-  { src: "photos/08.jpg", caption: "" },
-  { src: "photos/09.jpg", caption: "" }
+  { src: "photos/01.jpg", caption: "This Halloween when you were the hottest version of little ho (bo) peep" },
+  { src: "photos/02.jpg", caption: "When your cute lil ahh was mad asf you had to walk from the McCombs expo" },
+  { src: "photos/03.jpg", caption: "Aww look how I make your cute Indian ass smile" },
+  { src: "photos/04.jpg", caption: "Mmmmmm yummy tikka masala toes" },
+  { src: "photos/05.jpg", caption: "Damn, ma 😍 you need someone to push you 😛" },
+  { src: "photos/06.jpg", caption: "Aww where you called me a beaner 😊" },
+  { src: "photos/07.jpg", caption: "The roller coaster that was still being tested and you thought we were gonna die lmao" },
+  { src: "photos/08.jpg", caption: "Look at those eyes, just makes me wanna call you a good girl" },
+  { src: "photos/09.jpg", caption: "DAYUM look at them lips hollyyy shit whats all that movement back there you gon let me see? >:)" }
 ];
 
 /* ---------- floating tiny hearts ---------- */
@@ -576,7 +576,8 @@ flipAll.addEventListener('click', () => {
 
 /* ---------- digi camera ---------- */
 const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
-const DEFAULT_STAMP = "1 YEAR ♥";
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const DEFAULT_STAMP = "1 YEAR ♥";
 let cur = 0;
 if (PHOTOS.length) {
   document.getElementById('us').hidden = false;
@@ -635,7 +636,7 @@ if (PHOTOS.length) {
     f.style.setProperty('--x', (Math.random() * 2 - 1) * spread + 'px');
     f.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg');
     f.style.zIndex = z++;
-    f.innerHTML = `<div class="ph"><img src="${p.src}" alt="${p.caption || 'us'}"><span class="stamp">${p.date || DEFAULT_STAMP}</span></div>${p.caption ? `<figcaption>${p.caption}</figcaption>` : ''}`;
+    f.innerHTML = `<div class="ph"><img src="${p.src}" alt="${esc(p.caption || 'us')}"><span class="stamp">${p.date || DEFAULT_STAMP}</span></div>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}`;
     f.addEventListener('click', e => { e.stopPropagation(); showPhoto(i); });
     prints.appendChild(f);
     if (prints.children.length >= 2) actions.hidden = false;
