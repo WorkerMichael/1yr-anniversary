@@ -173,18 +173,98 @@
   .back .mini{position:absolute;bottom:12px;font-size:.6rem;opacity:.85;letter-spacing:6px}
   .reveal-all{text-align:center;margin-top:30px}
 
-  /* gallery */
-  .gallery{columns:3 240px;column-gap:20px}
-  .polaroid{
-    break-inside:avoid;margin-bottom:22px;background:#fff;padding:12px 12px 16px;border-radius:6px;cursor:zoom-in;
-    box-shadow:0 10px 24px rgba(196,94,124,.18);transition:transform .3s, box-shadow .3s;
+  /* ---------- digi camera gallery ---------- */
+  .digi-stage{display:flex;flex-direction:column;align-items:center}
+  .digi{position:relative;z-index:3;width:min(540px,86vw);container-type:inline-size;margin-top:30px}
+  .digi-top{position:absolute;top:-3.4cqw;right:9cqw;display:flex;gap:5cqw;align-items:flex-end;z-index:0}
+  .power{width:6.5cqw;height:2.2cqw;border-radius:1.2cqw 1.2cqw 0 0;background:linear-gradient(180deg,#f7a9bc,#e88aa3)}
+  .shutter{
+    position:relative;width:12cqw;height:4.4cqw;border:none;cursor:pointer;padding:0;
+    border-radius:2.4cqw 2.4cqw 0 0;background:linear-gradient(180deg,#ffffff,#dfe2e8 55%,#b9bfc8);
+    box-shadow:inset 0 -.6cqw .8cqw rgba(0,0,0,.12);transition:transform .09s ease;
   }
-  .polaroid:nth-child(3n+1){transform:rotate(-1.6deg)}
-  .polaroid:nth-child(3n+2){transform:rotate(1.2deg)}
-  .polaroid:nth-child(3n){transform:rotate(-.6deg)}
-  .polaroid:hover{transform:rotate(0) scale(1.03);box-shadow:0 16px 34px rgba(196,94,124,.28)}
-  .polaroid img{display:block;width:100%;border-radius:3px}
-  .polaroid figcaption{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--rose);text-align:center;margin-top:10px}
+  .shutter.press{transform:translateY(1.4cqw)}
+  .shutter::after{content:"";position:absolute;inset:-1.4cqw -1.4cqw 0;border-radius:3.6cqw 3.6cqw 0 0;border:.5cqw solid #fff;border-bottom:none;opacity:0;animation:ping 1.8s ease-out infinite}
+  .digi.used .shutter::after{display:none}
+  @keyframes ping{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.25)}}
+  .strap{position:absolute;right:-3.6cqw;top:16%;width:7.5cqw;height:20cqw;border:1.4cqw solid #f48fab;border-left:none;border-radius:0 5cqw 5cqw 0;z-index:0}
+  .strap span{position:absolute;right:-2.6cqw;bottom:-5.5cqw;color:#ec6f92;font-size:4.5cqw;transform:rotate(12deg)}
+  .digi-body{
+    position:relative;z-index:1;border-radius:6.5cqw;padding:4.6cqw 4cqw 3.6cqw 4.6cqw;
+    display:grid;grid-template-columns:1fr 25cqw;gap:3.6cqw;
+    background:linear-gradient(155deg,#ffdbe4 0%,#fbc2d0 42%,#f3a7bb 100%);
+    box-shadow:inset 0 .5cqw 0 rgba(255,255,255,.75),inset 0 -1cqw 2cqw rgba(190,80,110,.22),0 22px 44px rgba(196,94,124,.32);
+  }
+  .digi-body::after{content:"";position:absolute;left:50%;bottom:-1cqw;transform:translateX(-50%);width:52cqw;height:2cqw;border-radius:0 0 1.4cqw 1.4cqw;background:#d9839b;z-index:-1}
+  .lcd-bezel{background:#2d2229;border-radius:3cqw;padding:2.2cqw;box-shadow:inset 0 0 0 .5cqw #3d2e37,0 .3cqw 0 rgba(255,255,255,.55)}
+  .lcd{position:relative;width:100%;aspect-ratio:4/3;background:#0d0a0c;border-radius:1.3cqw;overflow:hidden;cursor:pointer}
+  .lcd img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .08s}
+  .lcd.snap img{opacity:0}
+  .lcd::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+  .hud{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:2cqw 2.4cqw;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:2.5cqw;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.85);pointer-events:none;z-index:2}
+  .hud.top{top:0}.hud.bottom{bottom:0}
+  .hud .mid{display:flex;gap:2.4cqw;align-items:center}
+  .batt{position:relative;display:inline-flex;gap:.4cqw;border:.35cqw solid #fff;padding:.35cqw;border-radius:.5cqw}
+  .batt i{width:1cqw;height:1.4cqw;background:#86ffa4}
+  .batt::after{content:"";position:absolute;right:-1.1cqw;top:30%;width:.6cqw;height:40%;background:#fff;border-radius:0 .3cqw .3cqw 0}
+  .stamp{font-family:'Courier New',monospace;font-weight:700;color:#ffa43d;text-shadow:0 0 4px rgba(255,140,40,.85);letter-spacing:.06em}
+  .hud .stamp{font-size:3cqw}
+  .focus{
+    --c:#fff;position:absolute;left:50%;top:50%;width:24cqw;height:17cqw;transform:translate(-50%,-50%);pointer-events:none;z-index:2;transition:transform .2s;
+    background:
+      linear-gradient(var(--c),var(--c)) top left/3cqw .45cqw no-repeat,linear-gradient(var(--c),var(--c)) top left/.45cqw 3cqw no-repeat,
+      linear-gradient(var(--c),var(--c)) top right/3cqw .45cqw no-repeat,linear-gradient(var(--c),var(--c)) top right/.45cqw 3cqw no-repeat,
+      linear-gradient(var(--c),var(--c)) bottom left/3cqw .45cqw no-repeat,linear-gradient(var(--c),var(--c)) bottom left/.45cqw 3cqw no-repeat,
+      linear-gradient(var(--c),var(--c)) bottom right/3cqw .45cqw no-repeat,linear-gradient(var(--c),var(--c)) bottom right/.45cqw 3cqw no-repeat;
+    filter:drop-shadow(0 0 2px rgba(0,0,0,.6));
+  }
+  .focus.lock{--c:#86ffa4;transform:translate(-50%,-50%) scale(.86)}
+  .lcd-msg{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;padding:5cqw;background:rgba(25,12,18,.62);color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:3.2cqw;line-height:1.5;opacity:0;transition:opacity .3s;pointer-events:none}
+  .lcd-msg.show{opacity:1}
+  .brand{display:flex;align-items:baseline;gap:2cqw;margin-top:2.2cqw;padding-left:1cqw;color:#fff;text-shadow:0 1px 2px rgba(180,70,100,.35)}
+  .brand b{font-family:'Great Vibes',cursive;font-weight:400;font-size:6cqw;line-height:1}
+  .brand small{font-size:2.1cqw;letter-spacing:.3em;text-transform:uppercase;font-weight:600;opacity:.9}
+  .controls{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding-top:.6cqw}
+  .ctl-row{display:flex;align-items:center;gap:2.6cqw}
+  .led{width:1.7cqw;height:1.7cqw;border-radius:50%;background:#86ffa4;box-shadow:0 0 1.6cqw #86ffa4;transition:.2s}
+  .led.busy{background:#ffb347;box-shadow:0 0 1.6cqw #ffb347}
+  .mini-btn{font-size:1.8cqw;font-weight:700;color:#fff;background:rgba(255,255,255,.3);border-radius:2cqw;padding:.8cqw 1.8cqw;box-shadow:inset 0 .25cqw 0 rgba(255,255,255,.55);letter-spacing:.08em}
+  .dpad{position:relative;width:21cqw;height:21cqw;border-radius:50%;background:linear-gradient(160deg,#ffffff,#e9ebef 55%,#cdd2d9);box-shadow:0 .7cqw 1.4cqw rgba(160,60,90,.25),inset 0 -.5cqw 1cqw rgba(0,0,0,.08)}
+  .dpad button{position:absolute;background:none;border:none;color:#c27890;cursor:pointer;font-size:2.6cqw;display:flex;align-items:center;justify-content:center}
+  .dpad .l,.dpad .r{top:50%;transform:translateY(-50%);width:6.5cqw;height:9cqw}
+  .dpad .l{left:0}.dpad .r{right:0}
+  .dpad .u,.dpad .d{position:absolute;left:50%;transform:translateX(-50%);color:#d9a3b3;font-size:2cqw;pointer-events:none}
+  .dpad .u{top:1.2cqw}.dpad .d{bottom:1.2cqw}
+  .dpad .ok{inset:30%;border-radius:50%;background:linear-gradient(160deg,#ffd3de,#f2a3b8);color:#fff;font-weight:700;font-size:2.3cqw;box-shadow:inset 0 .3cqw 0 rgba(255,255,255,.6),0 .3cqw .6cqw rgba(160,60,90,.25)}
+  .speaker{display:grid;grid-template-columns:repeat(4,1.1cqw);gap:1cqw}
+  .speaker i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:rgba(170,70,100,.35)}
+
+  .flash{position:fixed;inset:0;background:#fff;z-index:180;pointer-events:none;opacity:0}
+  .flash.go{animation:flash .6s ease-out}
+  @keyframes flash{0%{opacity:.96}100%{opacity:0}}
+
+  .prints{--pw:min(250px,60vw);position:relative;z-index:2;width:min(600px,94vw);height:calc(var(--pw)*1.2 + 120px);margin-top:4px}
+  .print{
+    position:absolute;left:50%;top:18px;width:var(--pw);background:#fff;padding:calc(var(--pw)*.05) calc(var(--pw)*.05) 12px;border-radius:4px;cursor:zoom-in;
+    box-shadow:0 10px 26px rgba(150,60,90,.25);transform:translate(calc(-50% + var(--x)),0) rotate(var(--r));
+    animation:eject 1.15s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes eject{
+    0%{transform:translate(-50%,-115%) rotate(0)}
+    55%{transform:translate(-50%,4%) rotate(0)}
+    100%{transform:translate(calc(-50% + var(--x)),0) rotate(var(--r))}
+  }
+  .print .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1216;border-radius:2px}
+  .print img{width:100%;height:100%;object-fit:cover;display:block;animation:develop 2.4s ease .5s both}
+  @keyframes develop{from{filter:brightness(1.8) saturate(0) contrast(.55)}to{filter:none}}
+  .print .stamp{position:absolute;right:8px;bottom:6px;font-size:13px}
+  .print figcaption{font-family:'Caveat',cursive;font-size:1.28rem;line-height:1.15;color:var(--rose);text-align:center;margin-top:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .prints.spread{height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;width:min(1000px,94vw);padding-top:34px}
+  .prints.spread .print{position:relative;left:auto;top:auto;width:auto;transform:rotate(calc(var(--r) * .35));animation:none}
+  .prints.spread .print img{animation:none}
+  .prints.spread figcaption{-webkit-line-clamp:unset}
+  .digi-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .digi-actions[hidden]{display:none}
   .lightbox{position:fixed;inset:0;z-index:150;background:rgba(122,52,72,.72);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .35s, visibility .35s}
   .lightbox.show{opacity:1;visibility:visible}
   .lightbox img{max-width:min(92vw,900px);max-height:78vh;border-radius:10px;border:10px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -217,12 +297,13 @@
     .front .num{font-size:2.8rem}
     .back p{font-size:1.18rem}
     .face{padding:14px}
-    .gallery{columns:2 140px;column-gap:12px}
-    .polaroid{padding:7px 7px 10px;margin-bottom:14px}
-    .polaroid figcaption{font-size:1.05rem}
+    .prints.spread{grid-template-columns:1fr 1fr;gap:14px}
+    .prints.spread figcaption{font-size:1.05rem}
+    .prints.spread .stamp{font-size:10px;right:5px;bottom:4px}
   }
   @media (prefers-reduced-motion:reduce){
-    .fh,.envelope,.intro-hint,.scroll-cue{animation:none!important}
+    .fh,.envelope,.intro-hint,.scroll-cue,.shutter::after{animation:none!important}
+    .flash.go{animation-duration:.3s}
   }
 </style>
 </head>
@@ -302,11 +383,44 @@
 
   <section id="us" hidden>
     <div class="sec-head fade-up">
-      <h2>Us</h2>
-      <p>my favorite person in my favorite pictures</p>
+      <h2>Us, on the digi</h2>
+      <p>press the silver button on top ♡</p>
       <div class="divider">♥ ♥ ♥ ♥ ♥</div>
     </div>
-    <div class="gallery" id="gallery"></div>
+    <div class="digi-stage">
+      <div class="digi" id="digi">
+        <div class="digi-top"><span class="power"></span><button class="shutter" id="shutter" aria-label="Take a picture"></button></div>
+        <div class="strap" aria-hidden="true"><span>♥</span></div>
+        <div class="digi-body">
+          <div>
+            <div class="lcd-bezel">
+              <div class="lcd" id="lcd" role="button" aria-label="Take a picture">
+                <img id="lcdImg" alt="">
+                <div class="hud top"><span class="batt"><i></i><i></i><i></i></span><span class="mid"><span>12M</span><span id="shotCount">1/1</span></span></div>
+                <div class="focus" id="focus"></div>
+                <div class="hud bottom"><span>AUTO ϟ</span><span class="stamp" id="lcdStamp"></span></div>
+                <div class="lcd-msg" id="lcdMsg"></div>
+              </div>
+            </div>
+            <div class="brand"><b>digi</b><small>for Curry ♡</small></div>
+          </div>
+          <div class="controls">
+            <div class="ctl-row"><span class="led" id="led"></span><span class="mini-btn">MENU</span></div>
+            <div class="dpad">
+              <span class="u">▲</span><span class="d">▼</span>
+              <button class="l" id="prevShot" aria-label="Previous picture">◀</button>
+              <button class="r" id="nextShot" aria-label="Next picture">▶</button>
+              <button class="ok" id="okBtn" aria-label="Take a picture">OK</button>
+            </div>
+            <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="prints" id="prints"></div>
+      <div class="digi-actions" id="digiActions" hidden>
+        <button class="btn ghost" id="spreadBtn">lay them all out ♡</button>
+      </div>
+    </div>
   </section>
 
   <section class="ps">
@@ -322,6 +436,8 @@
     <div>made with all my love, for Maanya ♡</div>
   </footer>
 </main>
+
+<div class="flash" id="flash" aria-hidden="true"></div>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lb-close" id="lbClose" aria-label="Close">×</button>
@@ -448,20 +564,117 @@ flipAll.addEventListener('click', () => {
   flipAll.textContent = anyClosed ? 'flip them back ♡' : 'flip them all ♡';
 });
 
-/* ---------- gallery + lightbox ---------- */
-const gal = document.getElementById('gallery');
+/* ---------- digi camera ---------- */
 const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+const DEFAULT_STAMP = "1 YEAR ♥";
 let cur = 0;
 if (PHOTOS.length) {
   document.getElementById('us').hidden = false;
-  PHOTOS.forEach((p, i) => {
+  const N = PHOTOS.length;
+  const digi = document.getElementById('digi'), lcd = document.getElementById('lcd'), lcdImg = document.getElementById('lcdImg');
+  const shotCount = document.getElementById('shotCount'), lcdStamp = document.getElementById('lcdStamp');
+  const focus = document.getElementById('focus'), led = document.getElementById('led'), lcdMsg = document.getElementById('lcdMsg');
+  const shutter = document.getElementById('shutter'), flash = document.getElementById('flash');
+  const prints = document.getElementById('prints'), actions = document.getElementById('digiActions'), spreadBtn = document.getElementById('spreadBtn');
+  const taken = new Set();
+  let view = 0, busy = false, full = false, z = 1, ac;
+
+  PHOTOS.forEach(p => { const im = new Image(); im.src = p.src; });
+
+  function setLcd(i) {
+    view = (i + N) % N;
+    lcdImg.src = PHOTOS[view].src;
+    shotCount.textContent = `${view + 1}/${N}`;
+    lcdStamp.textContent = PHOTOS[view].date || DEFAULT_STAMP;
+  }
+  function msg(text) { lcdMsg.innerHTML = text; lcdMsg.classList.toggle('show', !!text); }
+  setLcd(0);
+
+  // beep-beep (focus) then the shutter click, all synthesized
+  function sfx() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime;
+      const beep = (at) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = 2700;
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.07, at + .005); g.gain.exponentialRampToValueAtTime(.0001, at + .05);
+        o.connect(g).connect(ac.destination); o.start(at); o.stop(at + .06);
+      };
+      const click = (at, dur, amp) => {
+        const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+        f.type = 'highpass'; f.frequency.value = 1500; g.gain.value = amp;
+        s.buffer = buf; s.connect(f).connect(g).connect(ac.destination); s.start(at);
+      };
+      beep(t); beep(t + .11);
+      click(t + .32, .045, .9); click(t + .41, .07, .6);
+    } catch (e) {}
+  }
+
+  function makePrint(i) {
+    const old = prints.querySelector(`[data-i="${i}"]`);
+    if (old) old.remove();
+    const p = PHOTOS[i];
     const f = document.createElement('figure');
-    f.className = 'polaroid fade-up';
-    f.innerHTML = `<img src="${p.src}" alt="${p.caption || 'us'}" loading="lazy">${p.caption ? `<figcaption>${p.caption}</figcaption>` : ''}`;
-    f.addEventListener('click', () => showPhoto(i));
-    gal.appendChild(f);
+    f.className = 'print';
+    f.dataset.i = i;
+    const spread = Math.min(46, innerWidth * .09);
+    f.style.setProperty('--x', (Math.random() * 2 - 1) * spread + 'px');
+    f.style.setProperty('--r', (Math.random() * 16 - 8).toFixed(1) + 'deg');
+    f.style.zIndex = z++;
+    f.innerHTML = `<div class="ph"><img src="${p.src}" alt="${p.caption || 'us'}"><span class="stamp">${p.date || DEFAULT_STAMP}</span></div>${p.caption ? `<figcaption>${p.caption}</figcaption>` : ''}`;
+    f.addEventListener('click', e => { e.stopPropagation(); showPhoto(i); });
+    prints.appendChild(f);
+    if (prints.children.length >= 2) actions.hidden = false;
+  }
+
+  function takePicture() {
+    if (busy) return;
+    if (full) { // start the roll over
+      full = false; taken.clear(); prints.innerHTML = ''; prints.classList.remove('spread');
+      spreadBtn.textContent = 'lay them all out ♡'; actions.hidden = true; msg(''); setLcd(0); return;
+    }
+    busy = true;
+    const i = view;
+    digi.classList.add('used');
+    shutter.classList.add('press'); led.classList.add('busy'); focus.classList.add('lock');
+    sfx();
+    setTimeout(() => shutter.classList.remove('press'), 220);
+    setTimeout(() => {
+      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+      lcd.classList.add('snap'); setTimeout(() => lcd.classList.remove('snap'), 140);
+    }, 330);
+    setTimeout(() => { if (prints.classList.contains('spread')) { prints.classList.remove('spread'); spreadBtn.textContent = 'lay them all out ♡'; } makePrint(i); }, 560);
+    setTimeout(() => {
+      taken.add(i);
+      focus.classList.remove('lock'); led.classList.remove('busy');
+      if (taken.size >= N) {
+        full = true;
+        msg('that\'s all of us<br>(for now) ♡<br><br>press again to<br>start over');
+      } else {
+        let n = (i + 1) % N;
+        while (taken.has(n)) n = (n + 1) % N;
+        setLcd(n);
+      }
+      busy = false;
+    }, 1250);
+  }
+
+  shutter.addEventListener('click', takePicture);
+  lcd.addEventListener('click', takePicture);
+  document.getElementById('okBtn').addEventListener('click', takePicture);
+  document.getElementById('prevShot').addEventListener('click', () => { if (!busy && !full) setLcd(view - 1); });
+  document.getElementById('nextShot').addEventListener('click', () => { if (!busy && !full) setLcd(view + 1); });
+  spreadBtn.addEventListener('click', () => {
+    const on = prints.classList.toggle('spread');
+    spreadBtn.textContent = on ? 'stack them back up ♡' : 'lay them all out ♡';
   });
 }
+
+/* ---------- lightbox ---------- */
 function showPhoto(i) {
   cur = (i + PHOTOS.length) % PHOTOS.length;
   lbImg.src = PHOTOS[cur].src;
